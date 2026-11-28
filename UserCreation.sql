@@ -1,20 +1,36 @@
--- 1. Crear Login
-USE MASTER
+-- SQL Server setup only; the Flask application now uses MongoDB Atlas.
+-- Run in SQLCMD mode and provide CatequesisPassword outside this file.
+-- Do not put a real password in this script or commit it to source control.
+USE master;
 GO
-CREATE LOGIN [Catequesis] WITH PASSWORD='Udla1234',
-DEFAULT_DATABASE=[Catequesis]
+
+DECLARE @password NVARCHAR(128) = N'$(CatequesisPassword)';
+IF @password = N'$(CatequesisPassword)' OR @password = N''
+    THROW 50000, 'Define la variable SQLCMD CatequesisPassword antes de ejecutar.', 1;
+IF CHARINDEX(N'''', @password) > 0
+    THROW 50001, 'La contraseña SQL no debe contener comillas simples.', 1;
+
+IF SUSER_ID(N'Catequesis') IS NULL
+BEGIN
+    DECLARE @create_login NVARCHAR(MAX) =
+        N'CREATE LOGIN [Catequesis] WITH PASSWORD = ' +
+        QUOTENAME(@password, N'''') +
+        N', DEFAULT_DATABASE = [Catequesis]';
+    EXEC sys.sp_executesql @create_login;
+END;
 GO
--- 2. Conceder permiso de Conexion
-use [master]
+
+GRANT CONNECT SQL TO [Catequesis];
 GO
-GRANT CONNECT SQL TO [Catequesis]
-GO
--- 3. Asignar o Crear Usuario de Base de Datos
+
 USE [Catequesis];
 GO
-CREATE USER Catequesis FOR LOGIN Catequesis
+
+IF DATABASE_PRINCIPAL_ID(N'Catequesis') IS NULL
+    CREATE USER [Catequesis] FOR LOGIN [Catequesis];
 GO
--- 4.1 Condeder todos los Permisos de lectura y escritura -- para todos los objetos de la BDD
-ALTER ROLE db_datareader ADD MEMBER Catequesis
+
+ALTER ROLE db_datareader ADD MEMBER [Catequesis];
 GO
-ALTER ROLE db_datawriter ADD MEMBER Catequesis
+ALTER ROLE db_datawriter ADD MEMBER [Catequesis];
+GO

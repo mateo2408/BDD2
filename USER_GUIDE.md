@@ -2,13 +2,13 @@
 
 ## 🎯 Descripción General
 
-Sistema web para la gestión integral de catequizandos, desarrollado con Flask y SQL Server.
+Sistema web para la gestión integral de catequizandos, desarrollado con Flask y MongoDB Atlas. SQL Server solo se utiliza como origen opcional de la migración histórica.
 
 ---
 
 ## 🔐 Acceso al sistema
 
-Abra `http://localhost:5001` e inicie sesión con el correo y la contraseña de la cuenta administrativa provisionada por el responsable del sistema. Flask valida las credenciales contra SQL Server; las vistas y la API no son accesibles sin sesión. No existe registro público. Use **Cerrar sesión** en la navegación para terminarla.
+Abra `http://localhost:5001` e inicie sesión con el correo y la contraseña de la cuenta administrativa provisionada por el responsable del sistema. Flask valida las credenciales contra la colección `app_users` en MongoDB Atlas; las vistas y la API no son accesibles sin sesión. No existe registro público. Use **Cerrar sesión** en la navegación para terminarla.
 
 ---
 
