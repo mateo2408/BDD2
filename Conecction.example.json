@@ -1,0 +1,7 @@
+{
+    "server": "localhost,1433",
+    "database": "Catequesis",
+    "username": "your_sql_user",
+    "password": "replace_me",
+    "driver": "ODBC Driver 17 for SQL Server"
+}
